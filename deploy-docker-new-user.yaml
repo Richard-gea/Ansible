@@ -37,25 +37,25 @@
   tasks: 
     - name: Create new linux user
       ansible.builtin.user:
-        name: nana
+        name: richard
         groups: adm,docker
 
 
 - name: Start docker containers
   hosts: all
   become: yes
-  become_user: nana
+  become_user: richard
   vars_files:
     - project-vars
   tasks:
     - name: Copy docker compose
       ansible.builtin.copy:
-        src: /Users/nanajanashia/Demo-projects/Bootcamp/Exercises/bootcamp-java-mysql-project/docker-compose-full.yaml
-        dest: /home/nana/docker-compose.yaml
+        src: /Users/richard/Desktop/Devops_Projects/Ansible/ansible-learn/docker-compose.yaml
+        dest: /home/richard/docker-compose.yaml
     - name: Docker login
       community.docker.docker_login: 
         registry_url: https://index.docker.io/v1/
-        username: nanajanashia
+        username: richardg12
         password: "{{docker_password}}"
     - name: Start container from compose
       community.docker.docker_compose: 

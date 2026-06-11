@@ -1,15 +1,12 @@
 ---
-- name: Install python3, docker, docker-compose
+- name: docker, docker-compose
   hosts: docker_server
   become: yes
   gather_facts: False
   tasks:
-    - name: Install python3 and docker
-      vars:
-        ansible_python_interpreter: /usr/bin/python
+    - name:   docker      
       ansible.builtin.yum: 
-        name: 
-          - python3
+        name:        
           - docker
         update_cache: yes
         state: present
@@ -22,20 +19,20 @@
       ansible.builtin.systemd:
         name: docker
         state: started
-    - name: Install docker python module
+    - name: Install docker and docker-compose
       ansible.builtin.pip:
         name: 
           - docker
           - docker-compose
     
 
-- name: Add ec2-user to docker group
+- name: Add ubuntu to docker group
   hosts: docker_server
   become: yes
   tasks: 
-    - name: Add ec2-user to docker group
+    - name: Add ubuntu to docker group
       ansible.builtin.user: 
-        name: ec2-user
+        name: ubuntu
         groups: docker
         append: yes
     - name: Reconnect to server session
@@ -49,13 +46,13 @@
   tasks:
     - name: Copy docker compose
       ansible.builtin.copy:
-        src: /Users/nanajanashia/Demo-projects/Bootcamp/Exercises/bootcamp-java-mysql-project/docker-compose-full.yaml
-        dest: /home/ec2-user/docker-compose.yaml
+        src: docker-compose.yaml
+        dest: docker-compose.yaml
     - name: Docker login
       community.docker.docker_login: 
         registry_url: https://index.docker.io/v1/
-        username: nanajanashia
+        username: richardg12
         password: "{{docker_password}}"
     - name: Start container from compose
       community.docker.docker_compose: 
-        project_src: /home/ec2-user   
+        project_src: /home/ubuntu  
